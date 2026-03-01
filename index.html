@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Apparel Store - Premium Quality Clothing</title>
+    <meta name="description" content="Shop premium men's apparel. High-quality shirts, pants, sweaters and more. Order directly via WhatsApp.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            background: #fff;
+            color: #1a1a1a;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            background: #fafafa;
+        }
+        .filter-btn {
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #d4af37 0%, #c9a961 100%);
+            color: #000;
+            border-color: #d4af37;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+        .filter-btn:not(.active):hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-color: #d4af37;
+            color: #1a1a1a;
+        }
+        .sticky-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 40;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        .sticky-whatsapp.show {
+            display: flex;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @media (max-width: 768px) {
+            .sticky-whatsapp.show {
+                display: flex;
+            }
+        }
+        .scarcity-badge {
+            animation: pulse 2s infinite;
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.02);
+            }
+        }
+        .category-badge {
+            transition: all 0.2s ease;
+        }
+        .whatsapp-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .whatsapp-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .whatsapp-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+        /* Sticky Header Styles */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #fff;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .header-container {
+            max-width: 6xl;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand-name {
+            font-size: 36px;
+            font-weight: 900;
+            color: #000000;
+            letter-spacing: 3px;
+            font-family: 'Playfair Display', Georgia, serif;
+            text-transform: uppercase;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+            transition: all 0.3s ease;
+        }
+        .brand-name:hover {
+            letter-spacing: 4px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+        }
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            width: 28px;
+            height: 20px;
+        }
+        .mobile-menu-toggle span {
+            width: 100%;
+            height: 2px;
+            background: #d4af37;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: #000;
+            padding: 24px;
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+            display: none;
+            z-index: 40;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .mobile-menu.active {
+            display: block;
+        }
+        .mobile-menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: none;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        /* Navigation Button Styles */
+        .nav-btn {
+            padding: 8px 14px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.05);
+            color: #d4af37;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .nav-btn:hover:not(.active) {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #d4af37;
+        }
+        .nav-btn.active {
+            background: linear-gradient(135deg, #d4af37 0%, #c9a961 100%);
+            color: #000;
+            border-color: #d4af37;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+        }
+        @media (min-width: 768px) {
+            .mobile-menu-toggle {
+                display: none;
+            }
+            .mobile-menu {
+                display: none !important;
+            }
+            .desktop-nav {
+                display: flex;
+            }
+        }
+        /* Hero Animated Orbs */
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.45;
+        }
+        .hero-orb-1 {
+            width: 400px;
+            height: 400px;
+            top: -50px;
+            right: 5%;
+            background: linear-gradient(135deg, #d4af37, #f0d572);
+            animation: float 8s ease-in-out infinite;
+        }
+        .hero-orb-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -30px;
+            left: 5%;
+            background: linear-gradient(135deg, #c9a961, #d4af37);
+            animation: float 10s ease-in-out infinite 1s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+        /* Hero Layout */
+        .hero-content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 500px;
+        }
+        .hero-text-content {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 20px;
+        }
+        .hero-text-content h1 {
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -1px;
+            color: #1a1a1a;
+        }
+        .hero-features {
+            justify-content: flex-start;
+        }
+        @media (max-width: 768px) {
+            .hero-content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                min-height: auto;
+            }
+            .hero-text-content,
+            .hero-text-content h1 {
+                text-align: center;
+                padding-right: 0;
+            }
+            .hero-features {
+                justify-content: center;
+            }
+        }
+        /* Product Carousel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            padding: 0;
+        }
+        .carousel-slide {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        .carousel-slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .carousel-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            display: block;
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+        }
+        .carousel-image:not([src]),
+        .carousel-image[src=""] {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        }
+        .carousel-content {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1.5px solid rgba(212, 175, 55, 0.2);
+        }
+        .carousel-category {
+            font-size: 11px;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+        .carousel-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.5px;
+        }
+        .carousel-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 14px;
+            font-family: 'Playfair Display', serif;
+        }
+        .carousel-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #c9a961 100%);
+            color: #000;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            width: 100%;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+        }
+        .carousel-btn:hover {
+            background: linear-gradient(135deg, #f0d572 0%, #d4af37 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 28px;
+        }
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+        }
+        .carousel-dot.active {
+            background: #d4af37;
+            width: 32px;
+            border-radius: 5px;
+            border: 1.5px solid #d4af37;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+        }
+        .carousel-dot:hover {
+            background: rgba(212, 175, 55, 0.5);
+            border-color: #d4af37;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-container">
+            <div class="brand-name">IvoryGlitch</div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="desktop-nav" id="desktopNav">
+                <button class="nav-btn active" data-filter="all">All</button>
+                <button class="nav-btn" data-filter="Shirts">Shirts</button>
+                <button class="nav-btn" data-filter="Shorts">Shorts</button>
+                <button class="nav-btn" data-filter="Pants">Pants</button>
+                <button class="nav-btn" data-filter="Sweaters">Sweaters</button>
+                
+                <button class="nav-btn" data-filter="Top%20%26%20Down">Top & Down</button>
+                <button class="nav-btn" data-filter="T-shirts">T-shirts</button>
+                
+                <button class="nav-btn" data-filter="Slippers">Slippers</button>
+                <button class="nav-btn" data-filter="Bags">Bags</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Menu -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-grid">
+            <button class="nav-btn active" data-filter="all">All</button>
+            <button class="nav-btn" data-filter="Shirts">Shirts</button>
+            <button class="nav-btn" data-filter="Shorts">Shorts</button>
+            <button class="nav-btn" data-filter="Pants">Pants</button>
+            <button class="nav-btn" data-filter="Sweaters">Sweaters</button>
+            <button class="nav-btn" data-filter="Men%20Kaftan">Men Kaftan</button>
+            <button class="nav-btn" data-filter="Top%20%26%20Down">Top & Down</button>
+            <button class="nav-btn" data-filter="T-shirts">T-shirts</button>
+            <button class="nav-btn" data-filter="Tracksuits">Tracksuits</button>
+            <button class="nav-btn" data-filter="LongNeck">LongNeck</button>
+            <button class="nav-btn" data-filter="Slippers">Slippers</button>
+            <button class="nav-btn" data-filter="Bags">Bags</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-white text-gray-900 py-0 px-4 relative overflow-hidden\">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+        </div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="hero-content-wrapper">
+                <!-- Left Column: Text Content -->
+                <div class="hero-text-content">
+                    <div class="mb-6">
+                        <span class="inline-block px-5 py-2.5 bg-yellow-100 text-yellow-700 rounded-sm text-xs font-semibold border border-yellow-300 tracking-widest">LUXURY COLLECTION</span>
+                    </div>
+                    <h1 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">Elevated<br/>Menswear</h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-lg">Curated essentials for the discerning man. Timeless pieces that define sophistication and style.</p>
+                    <div class="hero-features flex flex-col gap-3 text-sm md:text-base mb-10">
+                        <div class="flex items-center gap-3">
+                            <span class="text-yellow-600 text-lg">◆</span>
+                            <span class="text-gray-700">Premium Craftsmanship</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-yellow-600 text-lg">◆</span>
+                            <span class="text-gray-700">Curated Selection</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-yellow-600 text-lg">◆</span>
+                            <span class="text-gray-700">Personalized Service</span>
+                        </div>
+                    </div>
+                    <div class="inline-block bg-yellow-50 border border-yellow-300 text-yellow-700 px-5 py-3 rounded-sm text-sm font-medium tracking-wide">
+                        ✦ Exclusive pieces — Order now
+                    </div>
+                </div>
+
+                <!-- Right Column: Product Carousel -->
+                <div class="carousel-container" id="heroCarousel">
+                    <div class="carousel-slide active">
+                        <img src="" alt="Product" class="carousel-image" id="carousel-img-0">
+                        <div class="carousel-content">
+                            <div class="carousel-category" id="carousel-cat-0"></div>
+                            <div class="carousel-title" id="carousel-title-0"></div>
+                            <div class="carousel-price" id="carousel-price-0"></div>
+                            <button class="carousel-btn" id="carousel-btn-0">Order on WhatsApp</button>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="" alt="Product" class="carousel-image" id="carousel-img-1">
+                        <div class="carousel-content">
+                            <div class="carousel-category" id="carousel-cat-1"></div>
+                            <div class="carousel-title" id="carousel-title-1"></div>
+                            <div class="carousel-price" id="carousel-price-1"></div>
+                            <button class="carousel-btn" id="carousel-btn-1">Order on WhatsApp</button>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="" alt="Product" class="carousel-image" id="carousel-img-2">
+                        <div class="carousel-content">
+                            <div class="carousel-category" id="carousel-cat-2"></div>
+                            <div class="carousel-title" id="carousel-title-2"></div>
+                            <div class="carousel-price" id="carousel-price-2"></div>
+                            <button class="carousel-btn" id="carousel-btn-2">Order on WhatsApp</button>
+                        </div>
+                    </div>
+                    <div class="carousel-dots">
+                        <button class="carousel-dot active"></button>
+                        <button class="carousel-dot"></button>
+                        <button class="carousel-dot"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 py-32 mt-24 bg-white shadow-xl" style="box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(212, 175, 55, 0.2);">
+        <!-- Product Grid -->
+        <div id="productContainer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <!-- Products will be injected here -->
+        </div>
+    </div>
+
+    <!-- Sticky WhatsApp Button (Mobile) -->
+    <a id="stickyWhatsApp" class="sticky-whatsapp bg-yellow-500 hover:bg-yellow-400 text-black p-4 rounded-full shadow-xl flex items-center justify-center transition-all transform" target="_blank" rel="noopener noreferrer">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-9.746 9.812c0 2.719.738 5.357 2.139 7.649l-2.235 7.381 7.523-2.235a9.879 9.879 0 004.319.98h.005c5.441 0 9.876-4.436 9.876-9.879 0-2.636-.772-5.365-2.239-7.589a9.87 9.87 0 00-7.633-3.119M2.009 24l2.39-7.823A9.884 9.884 0 01.5 12.146C.5 5.704 5.933.278 12.279.278c3.059 0 5.921 1.199 8.067 3.355 2.146 2.155 3.355 5.017 3.355 8.067 0 6.441-5.433 11.867-11.874 11.867-2.064 0-4.104-.55-5.884-1.588L2.009 24z"/>
+        </svg>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t-2 border-yellow-300 text-gray-700 py-16 px-4 mt-16">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-gray-900 font-bold text-lg mb-4" style="font-family: 'Playfair Display', serif;">Elevated Menswear</h3>
+                    <p class="text-sm leading-relaxed">Curated essentials for the discerning man. Timeless pieces that define sophistication and style.</p>
+                </div>
+                <div>
+                    <h4 class="text-gray-900 font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-yellow-600 transition">Shop All Products</a></li>
+                        <li><a href="#" class="hover:text-yellow-600 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-yellow-600 transition">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-gray-900 font-bold mb-4">Contact Us</h4>
+                    <p class="text-sm mb-2">📱 Order via WhatsApp</p>
+                    <p class="text-xs text-gray-500">Fast response • Friendly service • Secure ordering</p>
+                </div>
+            </div>
+            <div class="border-t-2 border-yellow-300 pt-8">
+                <p class="text-center text-sm text-gray-500">© 2024 Elevated Menswear. All rights reserved. Orders placed through WhatsApp.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for product loading and filtering -->
+    <script defer>
+        // Configuration
+        const WHATSAPP_NUMBER = '233209123895'; // Ghana WhatsApp Business
+        const products = [];
+        let filteredProducts = [];
+        const currentFilter = { value: 'all' };
+
+        // Fetch and parse CSV
+        async function loadProducts() {
+            try {
+                const response = await fetch('./products.csv');
+                const csvText = await response.text();
+                const lines = csvText.trim().split('\n');
+
+                // Skip header
+                for (let i = 1; i < lines.length; i++) {
+                    if (lines[i].trim() === '') continue;
+
+                    const values = lines[i].split(',');
+                    products.push({
+                        id: values[0].trim(),
+                        name: values[1].trim(),
+                        price: parseFloat(values[2].trim()),
+                        category: values[3].trim(),
+                        image: values[4].trim(),
+                        description: values[5].trim(),
+                        limited: (values[6] && values[6].trim().toLowerCase() === 'yes') ? true : false,
+                        sold_out: (values[7] && values[7].trim().toLowerCase() === 'yes') ? true : false
+                    });
+                }
+
+                filteredProducts = [...products];
+                renderProducts(filteredProducts);
+                setupFilterButtons();
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        // Render product cards
+        function renderProducts(productsToRender) {
+            const container = document.getElementById('productContainer');
+            container.innerHTML = '';
+
+            // Show restocking banner if no products
+            if (productsToRender.length === 0) {
+                const restockingBanner = document.createElement('div');
+                restockingBanner.className = 'col-span-full py-20 px-4 text-center';
+                restockingBanner.innerHTML = `
+                    <div class="bg-gradient-to-r from-yellow-100 to-yellow-50 border-4 border-yellow-400 rounded-sm p-12 max-w-2xl mx-auto">
+                        <div class="text-6xl mb-4">📦</div>
+                        <h2 class="text-3xl font-bold text-yellow-900 mb-4" style="font-family: 'Playfair Display', serif;">Coming Soon</h2>
+                        <p class="text-lg text-yellow-800 mb-6">We're restocking this category soon! Check back shortly for exciting new items.</p>
+                        <button class="restock-view-all inline-block bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 px-8 rounded-sm transition-all">View All Products</button>
+                    </div>
+                `;
+                container.appendChild(restockingBanner);
+                // Attach click handler to view all button
+                const viewAllBtn = restockingBanner.querySelector('.restock-view-all');
+                viewAllBtn.addEventListener('click', () => {
+                    document.querySelector('.nav-btn[data-filter="all"]').click();
+                });
+                return;
+            }
+
+            productsToRender.forEach(product => {
+                const whatsappMessage = encodeURIComponent(`Hi, I want to order:\n\nProduct: ${product.name}\nID: ${product.id}\nPrice: GH₵ ${product.price.toFixed(2)}\n\nPlease confirm availability.`);
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+
+                const card = document.createElement('div');
+                card.className = 'product-card rounded-sm p-5 flex flex-col h-full' + (product.sold_out ? ' opacity-60' : '');
+                card.innerHTML = `
+                    <div class="relative overflow-hidden rounded-sm mb-5 bg-gray-100">
+                        <img src="${product.image.trim()}" alt="${product.name}" loading="lazy" class="w-full h-56 object-cover" onerror="this.style.background='linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%)'; this.style.display='none';">
+                        ${product.sold_out ? '<div class="absolute inset-0 bg-black/60 flex items-center justify-center"><span class="bg-red-600 text-white px-4 py-2 rounded-sm font-bold text-lg">SOLD OUT</span></div>' : ''}
+                        ${product.limited ? '<div class="scarcity-badge absolute top-3 right-3 bg-red-600/90 text-white px-3 py-1 rounded-sm text-xs font-bold tracking-wide">LIMITED</div>' : ''}
+                    </div>
+                    <span class="category-badge inline-block bg-yellow-100 text-yellow-700 text-xs font-semibold px-3 py-1.5 rounded-sm mb-4 w-fit border border-yellow-300 tracking-widest">${product.category}</span>
+                    <h3 class="text-base font-bold text-gray-900 mb-2 flex-grow leading-snug" style="font-family: 'Playfair Display', serif;">${product.name}</h3>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow line-clamp-2">${product.description}</p>
+                    <div class="mb-6 flex items-baseline gap-2">
+                        <span class="text-2xl font-bold text-yellow-600" style="font-family: 'Playfair Display', serif;">GH₵ ${product.price.toFixed(2)}</span>
+                    </div>
+                    ${product.sold_out ? '<button disabled class="whatsapp-btn relative w-full bg-gray-400 text-white font-bold py-3 px-4 rounded-sm cursor-not-allowed text-center flex items-center justify-center gap-2 z-10 tracking-wide">SOLD OUT</button>' : `<a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="whatsapp-btn relative w-full bg-black/50 hover:bg-black/65 text-white font-bold py-3 px-4 rounded-sm transition-all text-center flex items-center justify-center gap-2 z-10 tracking-wide"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-9.746 9.812c0 2.719.738 5.357 2.139 7.649l-2.235 7.381 7.523-2.235a9.879 9.879 0 004.319.98h.005c5.441 0 9.876-4.436 9.876-9.879 0-2.636-.772-5.365-2.239-7.589a9.87 9.87 0 00-7.633-3.119M2.009 24l2.39-7.823A9.884 9.884 0 01.5 12.146C.5 5.704 5.933.278 12.279.278c3.059 0 5.921 1.199 8.067 3.355 2.146 2.155 3.355 5.017 3.355 8.067 0 6.441-5.433 11.867-11.874 11.867-2.064 0-4.104-.55-5.884-1.588L2.009 24z"/></svg>Order Now</a>`}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Setup filter buttons
+        function setupFilterButtons() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active state for all nav buttons
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // Filter products
+                    let filterValue = button.getAttribute('data-filter').toLowerCase();
+                    // Decode URL-encoded values
+                    filterValue = decodeURIComponent(filterValue);
+                    currentFilter.value = filterValue;
+
+                    if (filterValue === 'all') {
+                        filteredProducts = [...products];
+                    } else {
+                        filteredProducts = products.filter(p => p.category.toLowerCase() === filterValue);
+                    }
+
+                    renderProducts(filteredProducts);
+                });
+            });
+        }
+
+        // Setup mobile menu toggle
+        function setupMobileMenu() {
+            const toggle = document.getElementById('mobileMenuToggle');
+            const menu = document.getElementById('mobileMenu');
+
+            // Toggle menu on hamburger click
+            toggle.addEventListener('click', () => {
+                menu.classList.toggle('active');
+            });
+
+            // Close menu when category is clicked
+            const mobileMenuButtons = document.querySelectorAll('#mobileMenu .nav-btn');
+            mobileMenuButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    menu.classList.remove('active');
+                });
+            });
+        }
+
+        // Setup hero carousel
+        function setupCarousel() {
+            const carousel = document.getElementById('heroCarousel');
+            if (!carousel) return;
+
+            const slides = carousel.querySelectorAll('.carousel-slide');
+            const dots = carousel.querySelectorAll('.carousel-dot');
+            let currentSlide = 0;
+            let autoplayInterval;
+
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                slides[n].classList.add('active');
+                dots[n].classList.add('active');
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            function startAutoplay() {
+                autoplayInterval = setInterval(nextSlide, 5000);
+            }
+
+            function stopAutoplay() {
+                clearInterval(autoplayInterval);
+            }
+
+            // Dot click handlers
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    showSlide(currentSlide);
+                    stopAutoplay();
+                    startAutoplay();
+                });
+            });
+
+            // Pause on hover
+            carousel.addEventListener('mouseenter', stopAutoplay);
+            carousel.addEventListener('mouseleave', startAutoplay);
+
+            // Initialize
+            showSlide(0);
+            startAutoplay();
+        }
+
+        // Populate carousel with products
+        function populateCarousel() {
+            if (products.length < 3) return; // Need at least 3 products
+
+            const carouselProducts = products.slice(0, 3);
+            const carouselImages = [
+                'carousel_image1.jpg',
+                'carousel_image2.jpg',
+                'carousel_image3.jpg'
+            ];
+
+            carouselProducts.forEach((product, index) => {
+                const imgElement = document.getElementById(`carousel-img-${index}`);
+                const imageUrl = carouselImages[index];
+
+                // Preload carousel image
+                imgElement.onerror = () => {
+                    console.warn(`Carousel image failed to load: ${imageUrl}`);
+                    imgElement.style.background = 'linear-gradient(135deg, #dc2626 0%, #991b1b 100%)';
+                };
+                imgElement.onload = () => {
+                    console.log(`Carousel image loaded: ${imageUrl}`);
+                };
+                imgElement.src = imageUrl;
+                imgElement.alt = product.name;
+
+                // Populate text
+                document.getElementById(`carousel-cat-${index}`).textContent = product.category;
+                document.getElementById(`carousel-title-${index}`).textContent = product.name;
+                document.getElementById(`carousel-price-${index}`).textContent = `GH₵ ${product.price.toFixed(2)}`;
+
+                // Populate button with WhatsApp link
+                const btn = document.getElementById(`carousel-btn-${index}`);
+                const whatsappMessage = encodeURIComponent(`Hi, I want to order:\n\nProduct: ${product.name}\nID: ${product.id}\nPrice: GH₵ ${product.price.toFixed(2)}\n\nPlease confirm availability.`);
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+                btn.onclick = () => window.open(whatsappUrl, '_blank');
+            });
+        }
+
+        // Show sticky WhatsApp button on mobile
+        function setupStickyWhatsApp() {
+            const stickyBtn = document.getElementById('stickyWhatsApp');
+
+            if (window.innerWidth <= 768) {
+                stickyBtn.classList.add('show');
+
+                // Use first product or a generic message
+                if (products.length > 0) {
+                    const firstProduct = products[0];
+                    const whatsappMessage = encodeURIComponent(`Hi, I'm interested in your men's apparel collection. Can you tell me more about the available products?`);
+                    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+                    stickyBtn.href = whatsappUrl;
+                }
+            }
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth <= 768) {
+                    stickyBtn.classList.add('show');
+                } else {
+                    stickyBtn.classList.remove('show');
+                }
+            });
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', async () => {
+            await loadProducts();
+            setupStickyWhatsApp();
+            setupMobileMenu();
+            populateCarousel();
+            setupCarousel();
+        });
+    </script>
+</body>
+</html>

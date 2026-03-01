@@ -1,0 +1,25 @@
+id,name,price,category,image,description,limited,sold_out
+1,Smart look long sleeved design shirt,140,Shirts,Assets/product_images/shirts/SMART LOOK_long.jpeg,SIZES : S M L XL 2XL and 3XL,no,no
+2,Smart look short sleeved design shirt,140,Shirts,Assets/product_images/shirts/smart_look_short.jpeg,SIZES : S M L XL 2XL and 3XL,no,no
+3,Arare plain shirts,160,Shirts,Assets/product_images/shirts/arare_plain_shirt.jpeg,SIZES : M L XL 2XL and 3XL,no,no
+4,Presidential short sleeved,130,Shirts,Assets/product_images/shirts/presidential.jpeg,SIZES : M L XL 2XL and 3XL,no,yes
+5,Padilenta plain linen shirt,150,Shirts,Assets/product_images/shirts/padilenta.jpeg,SIZES : M L XL 2XL and 3XL,no,no
+6,Double pocket shirt,120,Shirts,Assets/product_images/shirts/double_pocket.jpeg,SIZES: M only‼️,yes,no
+7,Polo cotton long sleeve shirt,250,Shirts,Assets/product_images/shirts/polo_long.jpeg,SIZES : M L XL 2XL and 3XL,no,no
+8,Petergiant design shirts,160,Shirts,Assets/product_images/shirts/peter_giant.jpeg,SIZES : M L XL 2XL and 3XL,yes,no
+9,Polo cotton short sleeve shirt,250,Shirts,Assets/product_images/shirts/polo_short_sleeve.jpeg,SIZES : M L XL 2XL and 3XL,yes,no
+10,Zaraman linen shirt,150,Shirts,Assets/product_images/shirts/zaraman.jpeg,SIZES : M L XL 2XL and 3XL,no,yes
+11,Perfectman plain shirt,100,Shirts,Assets/product_images/shirts/perfectman_shirt.jpeg,SIZES: M L XL,no,no
+12,Hoodie top and down ,310,Top & Down,Assets/product_images/top_and_down/hoodie-type1.jpeg,Sizes:L XL 2XL 3XL,yes,no
+13,Plain styled top& shorts,225,Top & Down,Assets/product_images/top_and_down/top_nd_down_type1.jpeg,Sizes:L XL 2XL 3XL,no,no
+14,Sport style top& down,230,Top & Down,Assets/product_images/top_and_down/top_nd_down_type2.jpeg,Sizes:XL 2X 3XL,no,no
+15,Premium patterned swing,230,Top & Down,Assets/product_images/top_and_down/top_nd_down_type3.jpeg,Sizes:XL 2X 3XL,no,yes
+16,FTY Tracksuit,330,Top & Down,Assets/product_images/top_and_down/fyt_track_suit.jpeg,Sizes:L XL 2XL 3XL,yes,no
+17,Armless style top&down,340,Top & Down,Assets/product_images/top_and_down/top_nd_down_type4.jpeg,Sizes:L XL 2XL 3XL,no,no
+18,Trap star top &down,360,Top & Down,Assets/product_images/top_and_down/top_nd_down_type5.jpeg,Sizes:L XL 2XL 3XL,no,no
+19,Fashion top& down shorts ,340,Top & Down,Assets/product_images/top_and_down/fashion_topnddown.jpeg,Sizes:L XL 2XL 3XL 4XL,no,no
+20,Perfectman Kaftan top & down,380,Top & Down,Assets/product_images/top_and_down/perfectman_kaftan.jpeg,Sizes: M L XL XXL ,no,no
+21,branded top and down,380,Top & Down,Assets/product_images/top_and_down/branded_topnddown.jpeg,Sizes:L XL 2XL 3XL,no,no
+22,Casual top and down,400,Top & Down,Assets/product_images/top_and_down/casual_topnddown.jpeg,Sizes:L XL 2XL 3XL,yes,no
+23,Two Pieces Combo,400,Top & Down,Assets/product_images/top_and_down/two_picece_combo.jpeg,Sizes:L XL 2XL 3XL,yes,no
+24,Palm signal tracksuit.,340,Top & Down,Assets/product_images/top_and_down/top_nd_down_type6.jpeg,Sizes:L XL 2XL 3XL,no,no

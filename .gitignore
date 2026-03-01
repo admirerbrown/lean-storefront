@@ -1,0 +1,21 @@
+# Backup files
+index copy.html
+index copy 2.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules (if you decide to add any)
+node_modules/
+package-lock.json
+
+# Environment files
+.env
+.env.local
