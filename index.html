@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IvoryGlitch | Luxury Men's Apparel</title>
     <meta name="description" content="IvoryGlitch — luxury men's apparel. Curated essentials, premium craftsmanship, and timeless style. Order directly via WhatsApp.">
+    <link rel="canonical" href="https://admirerbrown.github.io/ivoryglitch/">
+    <meta name="robots" content="index,follow">
+
+    <!-- Open Graph (Facebook/WhatsApp) -->
+    <meta property="og:site_name" content="IvoryGlitch">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="IvoryGlitch | Luxury Men's Apparel">
+    <meta property="og:description" content="IvoryGlitch — luxury men's apparel. Curated essentials, premium craftsmanship, and timeless style. Order directly via WhatsApp.">
+    <meta property="og:url" content="https://admirerbrown.github.io/ivoryglitch/">
+    <meta property="og:image" content="https://admirerbrown.github.io/ivoryglitch/og-preview.jpg">
+    <meta property="og:image:alt" content="IvoryGlitch luxury men's apparel">
+
+    <!-- Twitter/X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IvoryGlitch | Luxury Men's Apparel">
+    <meta name="twitter:description" content="IvoryGlitch — luxury men's apparel. Curated essentials, premium craftsmanship, and timeless style. Order directly via WhatsApp.">
+    <meta name="twitter:image" content="https://admirerbrown.github.io/ivoryglitch/og-preview.jpg">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -592,6 +609,44 @@
         let filteredProducts = [];
         const currentFilter = { value: 'all' };
 
+        function safeDecodeURIComponent(value) {
+            try {
+                return decodeURIComponent(value);
+            } catch {
+                return value;
+            }
+        }
+
+        function normalizeCategory(value) {
+            return safeDecodeURIComponent(String(value ?? ''))
+                .trim()
+                .toLowerCase()
+                .replace(/[_-]+/g, ' ')
+                .replace(/\s+/g, ' ');
+        }
+
+        function filterProducts(categoryName) {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const filterValue = normalizeCategory(categoryName);
+            currentFilter.value = filterValue || 'all';
+
+            // Sync active state across desktop + mobile buttons
+            navButtons.forEach(btn => {
+                const btnRaw = btn.getAttribute('data-filter') || '';
+                const btnValue = normalizeCategory(btnRaw);
+                btn.classList.toggle('active', (filterValue || 'all') === (btnValue || 'all'));
+            });
+
+            // Filter and render
+            if (!filterValue || filterValue === 'all') {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(p => normalizeCategory(p.category) === filterValue);
+            }
+
+            renderProducts(filteredProducts);
+        }
+
         // Fetch and parse CSV
         async function loadProducts() {
             try {
@@ -618,7 +673,6 @@
 
                 filteredProducts = [...products];
                 renderProducts(filteredProducts);
-                setupFilterButtons();
             } catch (error) {
                 console.error('Error loading products:', error);
             }
@@ -679,25 +733,8 @@
             const navButtons = document.querySelectorAll('.nav-btn');
             navButtons.forEach(button => {
                 button.addEventListener('click', () => {
-                    // Filter products
-                    const raw = (button.getAttribute('data-filter') || 'all');
-                    const filterValue = decodeURIComponent(raw).toLowerCase();
-                    currentFilter.value = filterValue;
-
-                    // Update active state for BOTH desktop and mobile buttons
-                    navButtons.forEach(btn => {
-                        const btnRaw = (btn.getAttribute('data-filter') || '');
-                        const btnValue = decodeURIComponent(btnRaw).toLowerCase();
-                        btn.classList.toggle('active', btnValue === filterValue);
-                    });
-
-                    if (filterValue === 'all') {
-                        filteredProducts = [...products];
-                    } else {
-                        filteredProducts = products.filter(p => p.category.toLowerCase() === filterValue);
-                    }
-
-                    renderProducts(filteredProducts);
+                    const raw = button.getAttribute('data-filter') || 'all';
+                    filterProducts(raw);
                 });
             });
         }
@@ -859,10 +896,18 @@
         // Initialize on page load
         window.addEventListener('DOMContentLoaded', async () => {
             await loadProducts();
+            setupFilterButtons();
             setupStickyWhatsApp();
             setupMobileMenu();
             populateCarousel();
             setupCarousel();
+
+            // URL-based filtering for ads / deep links: ?cat=shirts
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('cat');
+            if (cat) {
+                filterProducts(cat);
+            }
         });
     </script>
 </body>
