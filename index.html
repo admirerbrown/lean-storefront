@@ -3,13 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Men's Apparel Store - Premium Quality Clothing</title>
-    <meta name="description" content="Shop premium men's apparel. High-quality shirts, pants, sweaters and more. Order directly via WhatsApp.">
+    <title>IvoryGlitch | Luxury Men's Apparel</title>
+    <meta name="description" content="IvoryGlitch — luxury men's apparel. Curated essentials, premium craftsmanship, and timeless style. Order directly via WhatsApp.">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        :root {
+            --header-height: 70px;
+        }
+
+        html, body {
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
@@ -116,7 +125,7 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
         .header-container {
-            max-width: 6xl;
+            max-width: 72rem; /* Tailwind's max-w-6xl */
             margin: 0 auto;
             padding: 1rem;
             display: flex;
@@ -132,10 +141,17 @@
             text-transform: uppercase;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
             transition: all 0.3s ease;
+            line-height: 1;
         }
         .brand-name:hover {
             letter-spacing: 4px;
             filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+        }
+        @media (max-width: 420px) {
+            .brand-name {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
         }
         /* Mobile Menu Toggle */
         .mobile-menu-toggle {
@@ -159,12 +175,12 @@
         /* Mobile Menu */
         .mobile-menu {
             position: fixed;
-            top: 70px;
+            top: var(--header-height);
             left: 0;
             right: 0;
             background: #000;
             padding: 24px;
-            max-height: calc(100vh - 70px);
+            max-height: calc(100vh - var(--header-height));
             overflow-y: auto;
             display: none;
             z-index: 40;
@@ -393,6 +409,19 @@
             background: rgba(212, 175, 55, 0.5);
             border-color: #d4af37;
         }
+
+        @media (max-width: 768px) {
+            .carousel-image {
+                height: 280px;
+            }
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+        }
     </style>
 </head>
 <body class="bg-white">
@@ -400,7 +429,7 @@
     <header class="sticky-header">
         <div class="header-container">
             <div class="brand-name">IvoryGlitch</div>
-            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -440,7 +469,7 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="bg-white text-gray-900 py-0 px-4 relative overflow-hidden\">
+    <section id="top" class="bg-white text-gray-900 py-0 px-4 relative overflow-hidden">
         <div class="absolute inset-0 overflow-hidden">
             <div class="hero-orb hero-orb-1"></div>
             <div class="hero-orb hero-orb-2"></div>
@@ -452,7 +481,7 @@
                     <div class="mb-6">
                         <span class="inline-block px-5 py-2.5 bg-yellow-100 text-yellow-700 rounded-sm text-xs font-semibold border border-yellow-300 tracking-widest">LUXURY COLLECTION</span>
                     </div>
-                    <h1 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">Elevated<br/>Menswear</h1>
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold mb-6 leading-tight">Elevated<br/>Menswear</h1>
                     <p class="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-lg">Curated essentials for the discerning man. Timeless pieces that define sophistication and style.</p>
                     <div class="hero-features flex flex-col gap-3 text-sm md:text-base mb-10">
                         <div class="flex items-center gap-3">
@@ -513,7 +542,7 @@
     </section>
 
     <!-- Main Container -->
-    <div class="max-w-6xl mx-auto px-4 py-32 mt-24 bg-white shadow-xl" style="box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(212, 175, 55, 0.2);">
+    <div id="products" class="max-w-6xl mx-auto px-4 py-20 md:py-32 mt-12 md:mt-24 bg-white shadow-xl" style="box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(212, 175, 55, 0.2);">
         <!-- Product Grid -->
         <div id="productContainer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
             <!-- Products will be injected here -->
@@ -528,19 +557,19 @@
     </a>
 
     <!-- Footer -->
-    <footer class="bg-white border-t-2 border-yellow-300 text-gray-700 py-16 px-4 mt-16">
+    <footer id="contact" class="bg-white border-t-2 border-yellow-300 text-gray-700 py-16 px-4 mt-16">
         <div class="max-w-6xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                 <div>
-                    <h3 class="text-gray-900 font-bold text-lg mb-4" style="font-family: 'Playfair Display', serif;">Elevated Menswear</h3>
-                    <p class="text-sm leading-relaxed">Curated essentials for the discerning man. Timeless pieces that define sophistication and style.</p>
+                    <h3 class="text-gray-900 font-bold text-lg mb-4" style="font-family: 'Playfair Display', serif;">IvoryGlitch</h3>
+                    <p class="text-sm leading-relaxed">Luxury men's apparel with a modern edge — curated essentials crafted for timeless style.</p>
                 </div>
                 <div>
                     <h4 class="text-gray-900 font-bold mb-4">Quick Links</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="#" class="hover:text-yellow-600 transition">Shop All Products</a></li>
-                        <li><a href="#" class="hover:text-yellow-600 transition">About Us</a></li>
-                        <li><a href="#" class="hover:text-yellow-600 transition">Shipping Info</a></li>
+                        <li><a href="#top" class="hover:text-yellow-600 transition">Back to Top</a></li>
+                        <li><a href="#products" class="hover:text-yellow-600 transition">Shop All Products</a></li>
+                        <li><a href="#contact" class="hover:text-yellow-600 transition">Contact</a></li>
                     </ul>
                 </div>
                 <div>
@@ -550,7 +579,7 @@
                 </div>
             </div>
             <div class="border-t-2 border-yellow-300 pt-8">
-                <p class="text-center text-sm text-gray-500">© 2024 Elevated Menswear. All rights reserved. Orders placed through WhatsApp.</p>
+                <p class="text-center text-sm text-gray-500">© 2026 IvoryGlitch. All rights reserved. Orders placed through WhatsApp.</p>
             </div>
         </div>
     </footer>
@@ -650,15 +679,17 @@
             const navButtons = document.querySelectorAll('.nav-btn');
             navButtons.forEach(button => {
                 button.addEventListener('click', () => {
-                    // Update active state for all nav buttons
-                    navButtons.forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-
                     // Filter products
-                    let filterValue = button.getAttribute('data-filter').toLowerCase();
-                    // Decode URL-encoded values
-                    filterValue = decodeURIComponent(filterValue);
+                    const raw = (button.getAttribute('data-filter') || 'all');
+                    const filterValue = decodeURIComponent(raw).toLowerCase();
                     currentFilter.value = filterValue;
+
+                    // Update active state for BOTH desktop and mobile buttons
+                    navButtons.forEach(btn => {
+                        const btnRaw = (btn.getAttribute('data-filter') || '');
+                        const btnValue = decodeURIComponent(btnRaw).toLowerCase();
+                        btn.classList.toggle('active', btnValue === filterValue);
+                    });
 
                     if (filterValue === 'all') {
                         filteredProducts = [...products];
@@ -676,9 +707,30 @@
             const toggle = document.getElementById('mobileMenuToggle');
             const menu = document.getElementById('mobileMenu');
 
+            function syncHeaderHeight() {
+                const header = document.querySelector('.sticky-header');
+                if (!header) return;
+                const h = Math.max(0, Math.round(header.getBoundingClientRect().height));
+                if (h > 0) {
+                    document.documentElement.style.setProperty('--header-height', `${h}px`);
+                }
+            }
+
+            syncHeaderHeight();
+            window.addEventListener('resize', syncHeaderHeight);
+
             // Toggle menu on hamburger click
             toggle.addEventListener('click', () => {
                 menu.classList.toggle('active');
+                toggle.setAttribute('aria-expanded', menu.classList.contains('active') ? 'true' : 'false');
+            });
+
+            // Close on Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && menu.classList.contains('active')) {
+                    menu.classList.remove('active');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
             });
 
             // Close menu when category is clicked
@@ -686,6 +738,7 @@
             mobileMenuButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
                     menu.classList.remove('active');
+                    toggle.setAttribute('aria-expanded', 'false');
                 });
             });
         }
