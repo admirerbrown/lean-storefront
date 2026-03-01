@@ -113,7 +113,7 @@ All orders are sent via WhatsApp. Update your WhatsApp Business number in `index
 
 Find this line in the `<script>` section:
 ```javascript
-const WHATSAPP_NUMBER = '233209123895'; // Replace with your number
+const WHATSAPP_NUMBER = '*********'; // Replace with your number
 ```
 
 Replace with your WhatsApp Business number (include country code, no + sign).
