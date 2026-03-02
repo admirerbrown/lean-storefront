@@ -24,3 +24,16 @@ id,name,price,category,image,description,limited,sold_out
 22,Casual top and down,400,Top & Down,Assets/product_images/top_and_down/casual_topnddown.jpeg,Sizes:L XL 2XL 3XL,yes,no
 23,Two Pieces Combo,400,Top & Down,Assets/product_images/top_and_down/two_picece_combo.jpeg,Sizes:L XL 2XL 3XL,yes,no
 24,Palm signal tracksuit.,340,Top & Down,Assets/product_images/top_and_down/top_nd_down_type6.jpeg,Sizes:L XL 2XL 3XL,no,no
+26,Knit club tees,250,Casual & outdoor,Assets/product_images/casual_outdoor/knit_club.jpeg,Sizes:L XL 2XL 3XL,no,no
+27,Long-warm top,249.99,Casual & outdoor,Assets/product_images/casual_outdoor/long-warm top.jpeg,Sizes:L XL 2XL 3XL,no,no
+28,branded tees,250,Casual & outdoor,Assets/product_images/casual_outdoor/branded_tees.jpeg,Sizes:L XL 2XL 3XL,no,no
+29,armless style original Tees,190,Casual & outdoor,Assets/product_images/casual_outdoor/armless_tees.jpeg,Sizes:L XL 2XL 3XL,no,no
+30,stock t-shirt,220,Casual & outdoor,Assets/product_images/casual_outdoor/stock_tees.jpeg,Sizes:L XL 2XL 3XL,no,no
+31,86 Varsity polo,240,Casual & outdoor,Assets/product_images/casual_outdoor/varsity polo.jpeg,Sizes:L XL 2XL 3XL,yes,no
+32,Quality zip up sweater,240,Casual & outdoor,Assets/product_images/casual_outdoor/quarter zip.jpeg,Sizes:L XL 2XL 3XL,no,no
+33,Puffy,270,Casual & outdoor,Assets/product_images/casual_outdoor/puffy.jpeg,XL 2XL 3XL 4XL 5XL,no,no
+34,Designer Lacoste,230,Casual & outdoor,Assets/product_images/casual_outdoor/designer_lacoste.jpeg,Sizes:L XL 2XL,no,no
+35,branded wool sweater,220,Casual & outdoor,Assets/product_images/casual_outdoor/branded_wool sweater.jpeg,Sizes:L XL 2XL 3XL 4XL,no,no
+36,VIP knit shirt ,230,Casual & outdoor,Assets/product_images/casual_outdoor/vip_knit_type2.jpeg,Sizes:L XL 2XL 3XL 4XL,yes,no
+37,VIP knit shirt plain,240,Casual & outdoor,Assets/product_images/casual_outdoor/vip_plain_knit.jpeg,Sizes:L XL 2XL 3XL 4XL,no,no
+38,Prada Milano shirt,250,Casual & outdoor,Assets/product_images/casual_outdoor/prada_militano.jpeg,Sizes:L XL 2XL 3XL,no,no
