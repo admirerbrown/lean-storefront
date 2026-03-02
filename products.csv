@@ -10,6 +10,7 @@ id,name,price,category,image,description,limited,sold_out
 9,Polo cotton short sleeve shirt,250,Shirts,Assets/product_images/shirts/polo_short_sleeve.jpeg,SIZES : M L XL 2XL and 3XL,yes,no
 10,Zaraman linen shirt,150,Shirts,Assets/product_images/shirts/zaraman.jpeg,SIZES : M L XL 2XL and 3XL,no,yes
 11,Perfectman plain shirt,100,Shirts,Assets/product_images/shirts/perfectman_shirt.jpeg,SIZES: M L XL,no,no
+12,Lacoste design shirt,200,Shirts,Assets/product_images/shirts/lacoste.jpeg,Sizes:L XL 2XL 3XL 4XL,yes,no
 12,Hoodie top and down ,310,Top & Down,Assets/product_images/top_and_down/hoodie-type1.jpeg,Sizes:L XL 2XL 3XL,yes,no
 13,Plain styled top& shorts,225,Top & Down,Assets/product_images/top_and_down/top_nd_down_type1.jpeg,Sizes:L XL 2XL 3XL,no,no
 14,Sport style top& down,230,Top & Down,Assets/product_images/top_and_down/top_nd_down_type2.jpeg,Sizes:XL 2X 3XL,no,no
