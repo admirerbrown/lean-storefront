@@ -39,14 +39,15 @@ id,name,price,category,image,description,limited,sold_out
 36,VIP knit shirt ,230,Casual & outdoor,Assets/product_images/casual_outdoor/vip_knit_type2.jpeg,Sizes:L XL 2XL 3XL 4XL,yes,no
 37,VIP knit shirt plain,240,Casual & outdoor,Assets/product_images/casual_outdoor/vip_plain_knit.jpeg,Sizes:L XL 2XL 3XL 4XL,no,no
 38,Prada Milano shirt,250,Casual & outdoor,Assets/product_images/casual_outdoor/prada_militano.jpeg,Sizes:L XL 2XL 3XL,no,no
-39,Denim Jeans spotted,310,Pants,Assets/product_images/pants/denim2.jpeg,Sizes: 30-36/38,yes,no
-40,Denim Jeans ,311,Pants,Assets/product_images/pants/plain_jeans.jpeg,Sizes: 30-36/39,yes,no
-41,Denim Jeans Shorts,280,Pants,Assets/product_images/pants/denim_shorts.jpeg,Sizes: 30-47,no,no
-42,Amiri Original Jeans,299,Pants,Assets/product_images/pants/amiri_orignial.jpeg,Sizes: 30-36  ,no,no
-43,Men baggy Jeans,330,Pants,Assets/product_images/pants/men_baggy_jeans.jpeg,Sizes: 30-36,yes,no
-44,Original joggers,260,Pants,Assets/product_images/pants/joggers.jpeg,Sizes:L XL 2XL 3XL,yes,no
-45,Cotton shorts,230,Pants,Assets/product_images/pants/cotton_down.jpeg,Sizes:XL 2XL 3XL,no,no
-46,Branded flare shorts,229,Pants,Assets/product_images/pants/branded shorts.jpeg,Sizes:XL 2XL 3XL,no,no
-47,Khakie trousers ,230,Pants,Assets/product_images/pants/khaki.jpeg,Sizes:32 34 36 38 40 42,no,no
-48,Stock khaki trousers,300,Pants,Assets/product_images/pants/stock_khaki.jpeg,Sizes:30 32 34 36 38 40,yes,no
-49,Turkish Black jeans trousers ,259,Pants,Assets/product_images/pants/turkish_black.jpeg,Sizes:30 31 32 33 34 36 ,no,no
+39,Side Pocket Jogger,260,Pants,Assets/product_images/pants/side_pocket_jog.jpeg,Sizes:L XL 2XL 3XL,yes,no
+40,Denim Jeans spotted,310,Pants,Assets/product_images/pants/denim2.jpeg,Sizes: 30-36/38,yes,no
+41,Denim Jeans ,311,Pants,Assets/product_images/pants/plain_jeans.jpeg,Sizes: 30-36/39,yes,no
+42,Denim Jeans Shorts,280,Pants,Assets/product_images/pants/denim_shorts.jpeg,Sizes: 30-47,no,no
+43,Amiri Original Jeans,299,Pants,Assets/product_images/pants/amiri_orignial.jpeg,Sizes: 30-36  ,no,no
+44,Men baggy Jeans,330,Pants,Assets/product_images/pants/men_baggy_jeans.jpeg,Sizes: 30-36,yes,no
+45,Original joggers,260,Pants,Assets/product_images/pants/joggers.jpeg,Sizes:L XL 2XL 3XL,yes,no
+46,Cotton shorts,230,Pants,Assets/product_images/pants/cotton_down.jpeg,Sizes:XL 2XL 3XL,no,no
+47,Branded flare shorts,229,Pants,Assets/product_images/pants/branded shorts.jpeg,Sizes:XL 2XL 3XL,no,no
+48,Khakie trousers ,230,Pants,Assets/product_images/pants/khaki.jpeg,Sizes:32 34 36 38 40 42,no,no
+49,Stock khaki trousers,300,Pants,Assets/product_images/pants/stock_khaki.jpeg,Sizes:30 32 34 36 38 40,yes,no
+50,Turkish Black jeans trousers ,259,Pants,Assets/product_images/pants/turkish_black.jpeg,Sizes:30 31 32 33 34 36 ,no,no
